@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mikibot combat stats</title>
+<link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>📊 Combat stats</h1>
+      <p id="updated" class="sub">Loading…</p>
+    </div>
+    <button id="theme" class="ghost" type="button" aria-label="Switch between light and dark">🌓</button>
+  </header>
+
+  <p id="banner" class="banner" hidden></p>
+
+  <nav class="filters" aria-label="Filters">
+    <label>Period <select id="f-period"></select></label>
+    <label>Mode
+      <select id="f-mode">
+        <option value="all">PvP + NPC</option>
+        <option value="pvp">⚔️ PvP</option>
+        <option value="npc">🤖 vs NPC</option>
+      </select>
+    </label>
+    <label>Team
+      <select id="f-size">
+        <option value="all">Any size</option>
+        <option value="1">1v1</option>
+        <option value="2">2v2</option>
+        <option value="3">3v3</option>
+      </select>
+    </label>
+    <label>Sides
+      <select id="f-who">
+        <option value="p">👤 Players</option>
+        <option value="n">🤖 NPCs</option>
+      </select>
+    </label>
+    <label>Rank <select id="f-rank"></select></label>
+  </nav>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" data-tab="over">📋 Overview</button>
+    <button type="button" role="tab" data-tab="move">🎴 Moves</button>
+    <button type="button" role="tab" data-tab="card">🃏 Cards</button>
+    <button type="button" role="tab" data-tab="stance">🔸 Stances</button>
+    <button type="button" role="tab" data-tab="help">❔ Guide</button>
+  </nav>
+
+  <main id="main" aria-live="polite"></main>
+
+  <footer>
+    Only totals are published: no player names, ids or decks. The bot sends each finished day at 00:15 UTC.
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
